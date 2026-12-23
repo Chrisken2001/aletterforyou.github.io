@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 28px 16px; overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 50% 35%, #fff7ed, #f2dfd2 65%, #e8cfc1);
+    color: #5c4038;
+  }
+  .scene { width: min(92vw, 620px); text-align: center; }
+  .hint { font: 500 13px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #9b7164; margin-bottom: 30px; }
+  .envelope-wrap { height: 300px; display: grid; place-items: center; perspective: 1000px; }
+  .envelope {
+    position: relative; width: min( min(84vw, 430px), 430px); height: 250px;
+    cursor: pointer; outline: none; transform-style: preserve-3d;
+    filter: drop-shadow(0 18px 18px rgba(95, 57, 43, .18));
+  }
+  .back, .front, .flap, .letter {
+    position: absolute; left: 0; width: 100%;
+  }
+  .back { height: 100%; background: #d9a98e; border-radius: 5px; }
+  .letter {
+    z-index: 2; bottom: 8px; left: 5%; width: 90%; height: 210px;
+    padding: 24px 22px; overflow: hidden; text-align: left;
+    background: #fffdf8; border-radius: 3px;
+    box-shadow: 0 2px 8px #8c5e4b22;
+    transition: transform 1s cubic-bezier(.2,.75,.25,1), height 1s;
+  }
+  .letter h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(23px, 5vw, 32px); font-weight: normal; margin: 0 0 12px; color: #805448; }
+  .letter p { font-family: "Lora", Georgia, serif; font-size: 15px; line-height: 1.65; margin: 0 0 12px; }
+  .letter .sign { text-align: right; font-style: italic; margin-top: 16px; }
+  .front {
+    z-index: 4; bottom: 0; height: 0; border-left: 215px solid #e8b99e;
+    border-right: 215px solid #e8b99e; border-top: 125px solid transparent;
+    border-bottom: 125px solid #dca88d; border-radius: 0 0 5px 5px;
+    pointer-events: none;
+  }
+  .flap {
+    z-index: 5; top: 0; height: 0; border-left: 215px solid transparent;
+    border-right: 215px solid transparent; border-top: 145px solid #c98f76;
+    transform-origin: top center; transition: transform .75s ease; backface-visibility: hidden;
+  }
+  .seal {
+    position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%,-20%);
+    width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff4e9; background: #a95752; font-size: 20px; box-shadow: 0 3px 7px #74463b55;
+    transition: opacity .3s, transform .3s;
+  }
+  .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .seal { opacity: 0; transform: translate(-50%,-20%) scale(.5); }
+  .envelope.open .letter { transform: translateY(-155px); height: 270px; z-index: 3; transition-delay: .45s; }
+  .envelope.open .front { z-index: 4; }
+  .letter-full {
+    display: none; max-width: 560px; margin: 4px auto 0; padding: 34px clamp(22px, 6vw, 48px);
+    background: #fffdf8; border: 1px solid #ead9ca; box-shadow: 0 15px 45px #7957481c;
+    text-align: left; border-radius: 4px; animation: rise .8s ease both; font-family: "Lora", Georgia, serif;
+  }
+  .letter-full h2 { font-family: "Playfair Display", Georgia, serif; font-weight: normal; font-size: 30px; margin: 0 0 20px; color: #805448; }
+  .letter-full p { font-family: "Lora", Georgia, serif; font-size: 17px; line-height: 1.85; white-space: pre-line; }
+  .letter-full .signature { text-align: right; font-family: "Dancing Script", cursive; font-size: 25px; font-style: normal; margin-top: 28px; }
+  .scene.reading .envelope-wrap, .scene.reading .hint { display: none; }
+  .scene.reading .letter-full { display: block; }
+  button {
+    margin-top: 18px; border: 1px solid #b98470; border-radius: 30px; padding: 11px 22px;
+    background: transparent; color: #805448; cursor: pointer; font: 13px Arial, sans-serif;
+    letter-spacing: .06em; transition: background .2s;
+  }
+  button:hover { background: #ffffff80; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 480px) {
+    .envelope-wrap { height: 255px; }
+    .envelope { height: 205px; }
+    .front { border-left-width: 42vw; border-right-width: 42vw; border-top-width: 103px; border-bottom-width: 103px; }
+    .flap { border-left-width: 42vw; border-right-width: 42vw; border-top-width: 120px; }
+    .letter { height: 175px; padding: 18px; }
+    .envelope.open .letter { transform: translateY(-125px); height: 230px; }
+    .letter p { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="hint">A little something for you</div>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="back"></div>
+      <article class="letter">
+        <h1>To you,</h1>
+        <p>A little reminder of warmth, and a thank-you before the year ends...</p>
+      </article>
+      <div class="flap"></div>
+      <div class="front"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <section class="letter-full" aria-live="polite">
+    <h2>Hello Pin,</h2>
+    <p>I know your favorite perfume, I remember your favorite food, and I wanted to give you this jacket as a little reminder of warmth, especially whenever I'm not around. Simple things lang, but I hope you know that I pay attention to the little things about you because they matter to me.</p>
+    <p>Before this year ends, I just want to say thank you. Thank you for letting me get to know you, for the moments we've shared, and for making this year a little more meaningful. I don't know what the future holds for us, or kung saan man tayo dalhin nito, but I'm genuinely happy that I got to know you. No expectations, just something sincere that I wanted you to know. Take care always. ❤️</p>
+    <p class="signature">From,<br>The guy you called "Mojacko"</p>
+  </section>
+  <button id="action" type="button">Open the letter</button>
+</main>
+<script>
+  const scene = document.getElementById('scene');
+  const envelope = document.getElementById('envelope');
+  const action = document.getElementById('action');
+  let opened = false;
+  function toggleLetter() {
+    opened = !opened;
+    envelope.classList.toggle('open', opened);
+    if (opened) {
+      action.textContent = 'Read the letter';
+      setTimeout(() => {
+        scene.classList.add('reading');
+        action.textContent = 'Close letter';
+      }, 1450);
+    } else {
+      scene.classList.remove('reading');
+      action.textContent = 'Open the letter';
+    }
+  }
+  envelope.addEventListener('click', toggleLetter);
+  envelope.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLetter(); }
+  });
+  action.addEventListener('click', () => {
+    if (!opened) toggleLetter();
+    else {
+      opened = false;
+      scene.classList.remove('reading');
+      envelope.classList.remove('open');
+      action.textContent = 'Open the letter';
+    }
+  });
+</script>
+</body>
+</html>

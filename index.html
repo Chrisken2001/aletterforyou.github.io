@@ -4,174 +4,528 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Letter for You</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    padding: 28px 16px; overflow-x: hidden;
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+    overflow-x: hidden;
     font-family: Georgia, "Times New Roman", serif;
     background: radial-gradient(circle at 50% 35%, #fff7ed, #f2dfd2 65%, #e8cfc1);
     color: #5c4038;
-  }
-  .scene { width: min(92vw, 620px); text-align: center; }
-  .hint { font: 500 13px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #9b7164; margin-bottom: 30px; }
-  .envelope-wrap { height: 300px; display: grid; place-items: center; perspective: 1000px; }
-  .envelope {
-    position: relative; width: min( min(84vw, 430px), 430px); height: 250px;
-    cursor: pointer; outline: none; transform-style: preserve-3d;
+}
+
+.scene {
+    width: min(92vw, 620px);
+    text-align: center;
+}
+
+.hint {
+    font: 500 13px/1.5 Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #9b7164;
+    margin-bottom: 30px;
+}
+
+.envelope-wrap {
+    height: 300px;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: min(84vw, 430px);
+    height: 250px;
+    cursor: pointer;
+    outline: none;
+    transform-style: preserve-3d;
     filter: drop-shadow(0 18px 18px rgba(95, 57, 43, .18));
-  }
-  .back, .front, .flap, .letter {
-    position: absolute; left: 0; width: 100%;
-  }
-  .back { height: 100%; background: #d9a98e; border-radius: 5px; }
-  .letter {
-    z-index: 2; bottom: 8px; left: 5%; width: 90%; height: 210px;
-    padding: 24px 22px; overflow: hidden; text-align: left;
-    background: #fffdf8; border-radius: 3px;
+}
+
+.back, .front, .flap, .letter {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.back {
+    height: 100%;
+    background: #d9a98e;
+    border-radius: 5px;
+}
+
+.letter {
+    z-index: 2;
+    bottom: 8px;
+    left: 5%;
+    width: 90%;
+    height: 210px;
+    padding: 24px 22px;
+    overflow: hidden;
+    text-align: left;
+    background: #fffdf8;
+    border-radius: 3px;
     box-shadow: 0 2px 8px #8c5e4b22;
     transition: transform 1s cubic-bezier(.2,.75,.25,1), height 1s;
-  }
-  .letter h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(23px, 5vw, 32px); font-weight: normal; margin: 0 0 12px; color: #805448; }
-  .letter p { font-family: "Lora", Georgia, serif; font-size: 15px; line-height: 1.65; margin: 0 0 12px; }
-  .letter .sign { text-align: right; font-style: italic; margin-top: 16px; }
-  .front {
-    z-index: 4; bottom: 0; height: 0; border-left: 215px solid #e8b99e;
-    border-right: 215px solid #e8b99e; border-top: 125px solid transparent;
-    border-bottom: 125px solid #dca88d; border-radius: 0 0 5px 5px;
+}
+
+.letter h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(23px, 5vw, 32px);
+    font-weight: normal;
+    margin: 0 0 12px;
+    color: #805448;
+}
+
+.letter p {
+    font-family: "Lora", Georgia, serif;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 12px;
+}
+
+.letter .sign {
+    text-align: right;
+    font-style: italic;
+    margin-top: 16px;
+}
+
+.front {
+    z-index: 4;
+    bottom: 0;
+    height: 0;
+    border-left: 215px solid #e8b99e;
+    border-right: 215px solid #e8b99e;
+    border-top: 125px solid transparent;
+    border-bottom: 125px solid #dca88d;
+    border-radius: 0 0 5px 5px;
     pointer-events: none;
-  }
-  .flap {
-    z-index: 5; top: 0; height: 0; border-left: 215px solid transparent;
-    border-right: 215px solid transparent; border-top: 145px solid #c98f76;
-    transform-origin: top center; transition: transform .75s ease; backface-visibility: hidden;
-  }
-  .seal {
-    position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%,-20%);
-    width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center;
-    color: #fff4e9; background: #a95752; font-size: 20px; box-shadow: 0 3px 7px #74463b55;
+}
+
+.flap {
+    z-index: 5;
+    top: 0;
+    height: 0;
+    border-left: 215px solid transparent;
+    border-right: 215px solid transparent;
+    border-top: 145px solid #c98f76;
+    transform-origin: top center;
+    transition: transform .75s ease;
+    backface-visibility: hidden;
+}
+
+.seal {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-20%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff4e9;
+    background: #a95752;
+    font-size: 20px;
+    box-shadow: 0 3px 7px #74463b55;
     transition: opacity .3s, transform .3s;
-  }
-  .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
-  .envelope.open .seal { opacity: 0; transform: translate(-50%,-20%) scale(.5); }
-  .envelope.open .letter { transform: translateY(-155px); height: 270px; z-index: 3; transition-delay: .45s; }
-  .envelope.open .front { z-index: 4; }
-  .letter-full {
-    display: none; max-width: 560px; margin: 4px auto 0; padding: 34px clamp(22px, 6vw, 48px);
-    background: #fffdf8; border: 1px solid #ead9ca; box-shadow: 0 15px 45px #7957481c;
-    text-align: left; border-radius: 4px; animation: rise .8s ease both; font-family: "Lora", Georgia, serif;
-  }
-  .letter-full h2 { font-family: "Playfair Display", Georgia, serif; font-weight: normal; font-size: 30px; margin: 0 0 20px; color: #805448; }
-  .letter-full p { font-family: "Lora", Georgia, serif; font-size: 17px; line-height: 1.85; white-space: pre-line; }
-  .letter-full .signature { text-align: right; font-family: "Dancing Script", cursive; font-size: 25px; font-style: normal; margin-top: 28px; }
-  .highlight {
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+    transform: translate(-50%,-20%) scale(.5);
+}
+
+.envelope.open .letter {
+    transform: translateY(-155px);
+    height: 270px;
+    z-index: 3;
+    transition-delay: .45s;
+}
+
+.envelope.open .front { z-index: 4; }
+
+.letter-full {
+    display: none;
+    max-width: 560px;
+    margin: 4px auto 0;
+    padding: 34px clamp(22px, 6vw, 48px);
+    background: #fffdf8;
+    border: 1px solid #ead9ca;
+    box-shadow: 0 15px 45px #7957481c;
+    text-align: left;
+    border-radius: 4px;
+    animation: rise .8s ease both;
+    font-family: "Lora", Georgia, serif;
+}
+
+.letter-full h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+    margin: 0 0 20px;
+    color: #805448;
+}
+
+.letter-full p {
+    font-family: "Lora", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.85;
+    white-space: pre-line;
+}
+
+.letter-full .signature {
+    text-align: right;
+    font-family: "Dancing Script", cursive;
+    font-size: 25px;
+    font-style: normal;
+    margin-top: 28px;
+}
+
+.highlight {
     display: inline;
     color: #805448;
     font-weight: 600;
-    background: linear-gradient( transparent 62%, #f2d6c4 62%);
-    background-size: 0% 100%;
+    background: linear-gradient(transparent 62%, #f2d6c4 62%);
+    background-size: 100% 100%;
     background-repeat: no-repeat;
-    opacity: 0;
-    animation: none;
-  }
-  .scene.reading .highlight { animation: phraseReveal .9s ease forwards; }
-  .scene.reading .highlight:nth-of-type(1) { animation-delay: .35s; }
-  .scene.reading .highlight:nth-of-type(2) { animation-delay: .8s; }
-  .scene.reading .highlight:nth-of-type(3) { animation-delay: 1.25s; }
-  .scene.reading .highlight:nth-of-type(4) { animation-delay: 1.7s; }
-  .scene.reading .highlight:nth-of-type(5) { animation-delay: 2.15s; }
-  .scene.reading .envelope-wrap, .scene.reading .hint { display: none; }
-  .scene.reading .letter-full { display: block; }
-  button {
-    margin-top: 18px; border: 1px solid #b98470; border-radius: 30px; padding: 11px 22px;
-    background: transparent; color: #805448; cursor: pointer; font: 13px Arial, sans-serif;
-    letter-spacing: .06em; transition: background .2s;
-  }
-  button:hover { background: #ffffff80; }
-  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes phraseReveal {
-    0% { opacity: 0; background-size: 0% 100%; transform: translateY(5px); }
-    55% { opacity: 1; background-size: 100% 100%; transform: translateY(0); }
-    100% { opacity: 1; background-size: 100% 100%; transform: translateY(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    .highlight { opacity: 1; background-size: 100% 100%; }
-  }
-  @media (max-width: 480px) {
+}
+
+.scene.reading .envelope-wrap,
+.scene.reading .hint {
+    display: none;
+}
+
+.scene.reading .letter-full { display: block; }
+
+button {
+    margin-top: 18px;
+    border: 1px solid #b98470;
+    border-radius: 30px;
+    padding: 11px 22px;
+    background: transparent;
+    color: #805448;
+    cursor: pointer;
+    font: 13px Arial, sans-serif;
+    letter-spacing: .06em;
+    transition: background .2s;
+}
+
+button:hover { background: #ffffff80; }
+button:disabled { opacity: .65; cursor: default; }
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #805448;
+    margin-left: 2px;
+    vertical-align: -2px;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (max-width: 480px) {
     .envelope-wrap { height: 255px; }
     .envelope { height: 205px; }
-    .front { border-left-width: 42vw; border-right-width: 42vw; border-top-width: 103px; border-bottom-width: 103px; }
-    .flap { border-left-width: 42vw; border-right-width: 42vw; border-top-width: 120px; }
-    .letter { height: 175px; padding: 18px; }
-    .envelope.open .letter { transform: translateY(-125px); height: 230px; }
+    .front {
+        border-left-width: 42vw;
+        border-right-width: 42vw;
+        border-top-width: 103px;
+        border-bottom-width: 103px;
+    }
+    .flap {
+        border-left-width: 42vw;
+        border-right-width: 42vw;
+        border-top-width: 120px;
+    }
+    .letter {
+        height: 175px;
+        padding: 18px;
+    }
+    .envelope.open .letter {
+        transform: translateY(-125px);
+        height: 230px;
+    }
     .letter p { font-size: 13px; }
-  }
+}
 </style>
 </head>
+
 <body>
 <main class="scene" id="scene">
-  <div class="hint">A little something for you</div>
-  <div class="envelope-wrap">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
-      <div class="back"></div>
-      <article class="letter">
-        <h1>To you,</h1>
-        <p>A little reminder of warmth, and a thank-you before the year ends...</p>
-      </article>
-      <div class="flap"></div>
-      <div class="front"></div>
-      <div class="seal">♥</div>
+    <div class="hint">A little something for you</div>
+
+    <div class="envelope-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+            <div class="back"></div>
+
+            <article class="letter">
+                <h1>To you,</h1>
+                <p>A little reminder of warmth, and a thank-you before the year ends...</p>
+            </article>
+
+            <div class="flap"></div>
+            <div class="front"></div>
+            <div class="seal">♥</div>
+        </div>
     </div>
-  </div>
-  <section class="letter-full" aria-live="polite">
-    <h2>Hello Pin,</h2>
-    <p>Inside this box are some things I know you love—your <span class="highlight">favorite perfume and food</span>. I also wanted to give you this gift as a reminder of <span class="highlight">warmth and comfort</span>, especially when I'm not around. They're simple things, but I hope they show that <span class="highlight">I pay attention to the little things about you</span> because they matter to me.</p>
-    <p>Before the year ends, I just want to say thank you for letting me get to know you, for the moments we've shared, and for being part of my year. I don't know what the future holds or kung saan man tayo dalhin nito, but <span class="highlight">I'm genuinely glad our paths crossed</span>. I'm not expecting anything in return. I simply wanted to do something thoughtful for you and let you know <span class="highlight">how much I appreciate you</span>.</p>
-    <p>Take care always. ❤️</p>
-    <p class="signature">From,<br>The guy you called "Mojacko"</p>
-  </section>
-  <button id="action" type="button">Open the letter</button>
+
+    <section class="letter-full" id="fullLetter" aria-live="polite">
+        <h2>Hello Pin,</h2>
+
+        <p>Inside this box are some things I know you love—your <span class="highlight">favorite perfume and food</span>. I also wanted to give you this gift as a reminder of <span class="highlight">warmth and comfort</span>, especially when I'm not around. They're simple things, but I hope they show that <span class="highlight">I pay attention to the little things about you</span> because they matter to me.</p>
+
+        <p>Before the year ends, I just want to say thank you for letting me get to know you, for the moments we've shared, and for being part of my year. I don't know what the future holds or kung saan man tayo dalhin nito, but <span class="highlight">I'm genuinely glad our paths crossed</span>. I'm not expecting anything in return. I simply wanted to do something thoughtful for you and let you know <span class="highlight">how much I appreciate you</span>.</p>
+
+        <p>And if I'm being honest, <span class="highlight">I do wish that someday, you'll be mine</span>. I know I can't tell what the future has planned for us, and I don't want you to feel like you have to give me an answer or promise anything. I just hope that, if the time comes and you feel the same way, we get the chance to choose each other and see where this could go. Until then, I'll cherish what we have and continue getting to know you, one day at a time. No pressure, no rush. I just wanted you to know that the thought of having you in my life in that way is something I genuinely hope for.</p>
+
+        <p>Take care always. ❤️</p>
+
+        <p class="signature">From,<br>The guy you called "Mojacko"</p>
+    </section>
+
+    <button id="action" type="button">Open the letter</button>
+
+    <audio id="backgroundMusic" preload="auto">
+        <source src="To The Bone.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
 </main>
+
 <script>
-  const scene = document.getElementById('scene');
-  const envelope = document.getElementById('envelope');
-  const action = document.getElementById('action');
-  let opened = false;
-  function toggleLetter() {
-    opened = !opened;
-    envelope.classList.toggle('open', opened);
-    if (opened) {
-      action.textContent = 'Read the letter';
-      setTimeout(() => {
+const scene = document.getElementById('scene');
+const envelope = document.getElementById('envelope');
+const action = document.getElementById('action');
+const letter = document.getElementById('fullLetter');
+const backgroundMusic = document.getElementById('backgroundMusic');
+
+let opened = false;
+let typing = false;
+let typingTimer = null;
+let runId = 0;
+
+const originalContent = letter.innerHTML;
+
+// Converts the original letter into a character-by-character sequence,
+// while preserving HTML formatting such as highlights and line breaks.
+function buildTypingSequence() {
+    const template = document.createElement('div');
+    template.innerHTML = originalContent;
+
+    const sequence = [];
+
+    function walk(node, path = []) {
+        Array.from(node.childNodes).forEach(child => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                for (const character of child.textContent) {
+                    sequence.push({ type: 'character', character, path: [...path] });
+                }
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                if (child.tagName === 'BR') {
+                    sequence.push({ type: 'break', path: [...path] });
+                } else {
+                    const childPath = [...path, child];
+                    sequence.push({ type: 'open', element: child, path: [...path] });
+                    walk(child, childPath);
+                    sequence.push({ type: 'close', path: [...path] });
+                }
+            }
+        });
+    }
+
+    walk(template);
+    return sequence;
+}
+
+function typeLetter() {
+    clearTimeout(typingTimer);
+    const thisRun = ++runId;
+
+    letter.innerHTML = '';
+
+    const template = document.createElement('div');
+    template.innerHTML = originalContent;
+
+    // Recreate the original structure with empty text nodes.
+    function makeEmptyCopy(source, destination) {
+        Array.from(source.childNodes).forEach(child => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                destination.appendChild(document.createTextNode(''));
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                const copy = child.cloneNode(false);
+                destination.appendChild(copy);
+                makeEmptyCopy(child, copy);
+            }
+        });
+    }
+
+    makeEmptyCopy(template, letter);
+
+    const sourceTextNodes = [];
+    const targetTextNodes = [];
+
+    function collectTextNodes(source, target) {
+        const sourceChildren = Array.from(source.childNodes);
+        const targetChildren = Array.from(target.childNodes);
+
+        sourceChildren.forEach((child, index) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                sourceTextNodes.push(child.textContent);
+                targetTextNodes.push(targetChildren[index]);
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                collectTextNodes(child, targetChildren[index]);
+            }
+        });
+    }
+
+    collectTextNodes(template, letter);
+
+    const characters = [];
+    sourceTextNodes.forEach((text, nodeIndex) => {
+        for (const character of text) {
+            characters.push({ character, nodeIndex });
+        }
+    });
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+
+    let index = 0;
+    typing = true;
+    action.textContent = 'Typing...';
+    action.disabled = true;
+
+    function typeNext() {
+        if (!opened || thisRun !== runId) return;
+
+        if (index >= characters.length) {
+            cursor.remove();
+            typing = false;
+            action.disabled = false;
+            action.textContent = 'Close letter';
+            return;
+        }
+
+        const item = characters[index];
+        const targetNode = targetTextNodes[item.nodeIndex];
+
+        targetNode.textContent += item.character;
+
+        // Keep the cursor at the end of the most recently typed text node.
+        cursor.remove();
+        targetNode.parentNode.insertBefore(cursor, targetNode.nextSibling);
+
+        index++;
+
+        // Slightly longer pauses after punctuation make the typing feel natural.
+        const pause = /[.!?,—…]/.test(item.character) ? 360 : 115;
+        typingTimer = setTimeout(typeNext, pause);
+    }
+
+    // Start with the cursor at the beginning of the letter.
+    const firstTextNode = targetTextNodes[0];
+    if (firstTextNode) {
+        firstTextNode.parentNode.insertBefore(cursor, firstTextNode);
+    }
+
+    typeNext();
+}
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+    envelope.classList.add('open');
+    action.textContent = 'Opening...';
+    action.disabled = true;
+
+    // The envelope click is a user interaction, so browsers can allow audio playback.
+    if (backgroundMusic) {
+        backgroundMusic.play().catch(error => {
+            console.warn('Audio playback was blocked by the browser:', error);
+        });
+    }
+
+    setTimeout(() => {
+        if (!opened) return;
+
         scene.classList.add('reading');
-        action.textContent = 'Close letter';
-      }, 1450);
-    } else {
-      scene.classList.remove('reading');
-      action.textContent = 'Open the letter';
+        typeLetter();
+    }, 1450);
+}
+
+function closeLetter() {
+    opened = false;
+    typing = false;
+    runId++;
+    clearTimeout(typingTimer);
+
+    if (backgroundMusic) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
     }
-  }
-  envelope.addEventListener('click', toggleLetter);
-  envelope.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLetter(); }
-  });
-  action.addEventListener('click', () => {
-    if (!opened) toggleLetter();
-    else {
-      opened = false;
-      scene.classList.remove('reading');
-      envelope.classList.remove('open');
-      action.textContent = 'Open the letter';
+
+    scene.classList.remove('reading');
+    envelope.classList.remove('open');
+
+    letter.innerHTML = originalContent;
+
+    action.disabled = false;
+    action.textContent = 'Open the letter';
+}
+
+envelope.addEventListener('click', openLetter);
+
+envelope.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLetter();
     }
-  });
+});
+
+action.addEventListener('click', () => {
+    if (!opened) {
+        openLetter();
+    } else if (!typing) {
+        closeLetter();
+    }
+});
 </script>
- <audio controls>
-      <source src="Come With Me.mp3" type="audio/mpeg">
-      Your browser does not support the audio element.
- </audio>
 </body>
 </html>
